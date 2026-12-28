@@ -1,1052 +1,717 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Portfolio | Brycinema</title>
-
-<style>
-:root {
-  --bg: #0a0f1f;
-  --bg-soft: #11182d;
-  --card: rgba(255, 255, 255, 0.06);
-  --text: #f5f7fb;
-  --muted: #b8c0d9;
-  --line: rgba(255, 255, 255, 0.12);
-  --accent: #7c9cff;
-  --accent-2: #8ef0d0;
-  --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-  --radius: 22px;
-  --max: 1120px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--text);
-  line-height: 1.6;
-  background-color: #090d18;
-  background-image:
-    radial-gradient(circle at top left, rgba(124, 156, 255, 0.16), transparent 35%),
-    radial-gradient(circle at top right, rgba(142, 240, 208, 0.14), transparent 30%),
-    linear-gradient(180deg, #0b1020 0%, #090d18 100%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%, 100% 100%, 100% 100%;
-  background-attachment: fixed;
-}
-
-/* GLOBAL LINKS */
-a,
-a:visited,
-a:hover,
-a:active {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  width: min(var(--max), calc(100% - 2rem));
-  margin: 0 auto;
-}
-
-/* NAV */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  backdrop-filter: blur(14px);
-  background: rgba(7, 10, 18, 0.68);
-  border-bottom: 1px solid var(--line);
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.95rem 0;
-}
-
-.brand {
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-size: 0.95rem;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.brand:visited,
-.brand:hover,
-.brand:active {
-  color: var(--text);
-  text-decoration: none;
-}
-
-.brand span {
-  color: var(--accent-2);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.nav-links a {
-  color: var(--muted);
-  font-size: 0.95rem;
-  position: relative;
-  transition: color 0.2s ease;
-}
-
-.nav-links a:hover {
-  color: var(--text);
-}
-
-.nav-links a.active {
-  color: var(--text);
-  font-weight: 700;
-}
-
-.nav-links a.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.35rem;
-  width: 100%;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 999px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  padding: 0.9rem 1.25rem;
-  font-weight: 700;
-  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.btn-secondary {
-  border-color: var(--line);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text);
-}
-
-.page-wrap {
-  padding: 2rem 0 4rem;
-}
-
-/* HEADER */
-h1 {
-  margin: 0 0 1.5rem;
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  letter-spacing: -0.03em;
-}
-
-/* SECTION HEADER */
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  align-items: end;
-  margin-bottom: 1.25rem;
-}
-
-.section-header h2 {
-  margin: 0;
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
-  letter-spacing: -0.03em;
-}
-
-.section-header p {
-  margin: 0;
-  color: var(--muted);
-  max-width: 55ch;
-}
-
-/* FILTERS */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 2rem;
-}
-
-.filter-btn {
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  cursor: pointer;
-  background: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  font-weight: 600;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.filter-btn:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.filter-btn.active {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: transparent;
-}
-
-/* GRID */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  overflow: hidden;
-  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease;
-  box-shadow: var(--shadow);
-}
-
-.card:hover {
-  transform: translateY(-2px);
-}
-
-.card.dimmed {
-  opacity: 0.25;
-  filter: grayscale(60%);
-  pointer-events: none;
-}
-
-.video-frame {
-  aspect-ratio: 16 / 9;
-  background: #05070f;
-}
-
-.video-frame iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-
-.card-body {
-  padding: 1rem;
-}
-
-.tag {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-bottom: 0.5rem;
-}
-
-.card h3 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-/* SHORT FORM */
-.short-form-grid {
-  margin-top: 1rem;
-  align-items: start;
-}
-
-.work-grid[hidden],
-.short-form-grid[hidden] {
-  display: none;
-}
-
-.reel-card {
-  min-width: 0;
-}
-
-.reel-frame {
-  --profile-height: 54px;
-  background: #05070f;
-  position: relative;
-  overflow: clip;
-  /* Reserve the profile row above Instagram's 4:5 media area. */
-  padding-top: calc(var(--profile-height) + 125% - 3px);
-}
-
-.reel-frame iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  /* Keep the Instagram footer inside the iframe but below the crop.
-     A scrollbar would shrink the media width and pull the footer into view. */
-  height: calc(100% + 400px);
-  border: 0;
-  display: block;
-  /* A centered 9:16 Reel fills about 70% of the media width. */
-  clip-path: polygon(
-    0 0, 100% 0,
-    100% var(--profile-height), 85% var(--profile-height),
-    85% 100%, 15% 100%,
-    15% var(--profile-height), 0 var(--profile-height)
-  );
-}
-
-.reel-card .card-body {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.reel-card .tag {
-  margin: 0;
-}
-
-.reel-link {
-  color: var(--accent-2) !important;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.reel-link:hover, .reel-link:focus-visible {
-  text-decoration: underline;
-}
-
-@media (max-width: 900px) {
-  .grid.short-form-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 720px) {
-  .grid.short-form-grid {
-    grid-template-columns: minmax(0, 440px);
-    justify-content: center;
-  }
-}
-
-/* TESTIMONIALS */
-#testimonial {
-  padding: 0 0 2rem;
-}
-
-#testimonial .section-header {
-  justify-content: center;
-  text-align: center;
-}
-
-#testimonial .section-header h2 {
-  width: 100%;
-}
-
-.testimonial-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.testimonial-card {
-  padding: 1.75rem;
-  max-width: 760px;
-  width: 100%;
-  text-align: center;
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.testimonial-card.fade-out {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-.testimonial-text {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  margin-bottom: 1rem;
-}
-
-.testimonial-name {
-  display: block;
-  font-size: 1rem;
-  margin-bottom: 0.25rem;
-}
-
-.testimonial-company {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.testimonial-arrow {
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
-  font-size: 1.4rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
-  flex-shrink: 0;
-}
-
-.testimonial-arrow:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.testimonial-arrow:active {
-  transform: translateY(0);
-}
-
-/* FOOTER */
-.footer {
-  padding: 2.5rem 0 4rem;
-  color: var(--muted);
-  text-align: center;
-}
-
-/* MOBILE */
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .nav-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .section-header {
-    align-items: start;
-    flex-direction: column;
-  }
-}
-
-@media (max-width: 768px) {
-  .testimonial-wrapper {
-    gap: 0.6rem;
-  }
-
-  .testimonial-arrow {
-    width: 42px;
-    height: 42px;
-    font-size: 1.2rem;
-  }
-
-  .testimonial-card {
-    padding: 1.25rem;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="index.html" class="brand">Bry<span>Cinema</span></a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="portfolio.html">All Work</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#contact" class="btn btn-secondary">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<div class="container page-wrap">
-  <h1>All Work</h1>
-
-  <div class="filters">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="youtube">Youtube</button>
-    <button class="filter-btn" data-filter="business">Business</button>
-    <button class="filter-btn" data-filter="essay">Video Essay</button>
-    <button class="filter-btn" data-filter="highlight">Highlights</button>
-    <button class="filter-btn" data-filter="howto">How-To</button>
-    <button class="filter-btn" data-filter="vlog">Vlog</button>
-    <button class="filter-btn" data-filter="wedding">Weddings</button>
-    <button class="filter-btn" data-filter="shortform">Short Form</button>
-  </div>
-
-  <div class="grid work-grid">
-    <div class="card" data-tags="highlight">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/jki7Iy1gVds"
-          title="Project 1"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Brycinema</title>
+
+    <link rel="stylesheet" href="site.css" />
+  </head>
+
+  <body>
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">Bry<span>Cinema</span></a>
+        <div class="nav-links" id="links">
+          <a href="index.html">Home</a>
+          <a href="portfolio.html" aria-current="page">All Work</a>
+          <a href="index.html#services">Services</a>
+        </div>
+        <a href="index.html#contact" class="btn btn-secondary">Contact</a
+        ><button
+          class="menu"
+          aria-label="Menu"
+          aria-controls="links"
+          aria-expanded="false"
+        >
+          <span></span>
+        </button>
       </div>
-      <div class="card-body">
-        <div class="tag">Highlights</div>
-        <h3>Welcome</h3>
-      </div>
-    </div>
+    </nav>
 
-    <div class="card" data-tags="business">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/k43KfK_l2Kw"
-          title="Project 2"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Business</div>
-        <h3>Sarah Wardobe Transformation</h3>
-      </div>
-    </div>
+    <main class="container page-wrap">
+      <h1>All Work</h1>
 
-    <div class="card" data-tags="business">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/D7p7hpBU-JY"
-          title="Project 3"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Business</div>
-        <h3>Visit Washington State</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="youtube vlog">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/suQdft0Q77g"
-          title="Project 4"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Youtube • Vlog</div>
-        <h3>The Great Journey</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="youtube">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/iAVTSt2JfKY"
-          title="Project 5"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Youtube</div>
-        <h3>Optic Halo Gets SHUT DOWN</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="youtube essay">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/tlM3xSpxK5g"
-          title="Project 6"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Youtube • Video Essay</div>
-        <h3>Does Optic Halo Need a Roster Change?</h3>
-      </div>
-    </div>
-  
-    <div class="card" data-tags="youtube howto">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/rWqj3MD_WWo"
-          title="Project 7"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Youtube • How-to</div>
-        <h3>Sprint Doesn't Belong In Halo</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="youtube howto">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/W8X_qIwOeqA"
-          title="Project 8"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Youtube • How-to</div>
-        <h3>Work 10x Better with Your Team</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="youtube essay">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/2qVC7Dvd2HU"
-          title="Project 9"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Youtube • Video Essay</div>
-        <h3>What 343 Needs To Do To Make A Comeback</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="youtube highlight">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/DUAIYaQC9IY"
-          title="Project 10"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Youtube • Highlights</div>
-        <h3>Best Of Optic Halo at HCS Fort Worth</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="wedding">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/nzLGMy7lxcE"
-          title="Project 11"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Weddings</div>
-        <h3>T&amp;T Wedding</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="business">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/kHzNuD-0JP0"
-          title="Project 12"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Business</div>
-        <h3>Amanda Wardrobe Transformation</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="business">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/K5TCXzlF2S8"
-          title="Project 13"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Business</div>
-        <h3>Amanda Hair Transformation</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="business">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/xby-waoGS9M"
-          title="Project 14"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Business</div>
-        <h3>Amanda Makeup Transformation</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="business">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/E7wBg0VAOHQ"
-          title="Project 15"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Business</div>
-        <h3>Sarah Hair Transormation</h3>
-      </div>
-    </div>
-
-    <div class="card" data-tags="business">
-      <div class="video-frame">
-        <iframe
-          src="https://www.youtube.com/embed/1iTVE-11FAA"
-          title="Project 16"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Business</div>
-        <h3>Sarah Makeup Transformation</h3>
-      </div>
-    </div>
-  </div>
-
-  <div class="grid short-form-grid">
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/DbJfgzPRdSn/embed/"
-          title="Brycinema Instagram Reel 1"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/DbJfgzPRdSn/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 1 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/DbL9oayR6K_/embed/"
-          title="Brycinema Instagram Reel 2"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/DbL9oayR6K_/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 2 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/DbVtLToxrLe/embed/"
-          title="Brycinema Instagram Reel 3"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/DbVtLToxrLe/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 3 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/DbYRXpjR5y7/embed/"
-          title="Brycinema Instagram Reel 4"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/DbYRXpjR5y7/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 4 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/Dba2xNPRm5s/embed/"
-          title="Brycinema Instagram Reel 5"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/Dba2xNPRm5s/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 5 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/Dbqpo6-xIqk/embed/"
-          title="Brycinema Instagram Reel 6"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/Dbqpo6-xIqk/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 6 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/DbOG5hdOeWV/embed/"
-          title="Brycinema Instagram Reel 7"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/DbOG5hdOeWV/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 7 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/DcTmIlkxkuT/embed/"
-          title="Brycinema Instagram Reel 8"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/DcTmIlkxkuT/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 8 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/DbnxmFmREIJ/embed/"
-          title="Brycinema Instagram Reel 9"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/DbnxmFmREIJ/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 9 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-
-    <div class="card reel-card" data-tags="shortform">
-      <div class="reel-frame">
-        <iframe scrolling="no"
-          src="https://www.instagram.com/reel/DbJfPtERr5T/embed/"
-          title="Brycinema Instagram Reel 10"
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="card-body">
-        <div class="tag">Short Form</div>
-        <a class="reel-link" href="https://www.instagram.com/reel/DbJfPtERr5T/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 10 on Instagram">View on Instagram ↗</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section id="testimonial">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <h2>What Clients Say</h2>
-        <p></p>
-      </div>
-    </div>
-
-    <div class="testimonial-wrapper">
-      <button class="testimonial-arrow" id="prev-testimonial" aria-label="Previous testimonial">
-        &#10094;
-      </button>
-
-      <div class="card testimonial-card" id="testimonial-card">
-        <p class="testimonial-text" id="testimonial-text">
-          “Bryce is a talented editor and storyteller, and someone I would gladly work with again. I highly recommend him to anyone looking for someone who can combine creativity, professionalism, and a strong sense of story.”
-        </p>
-        <strong class="testimonial-name" id="testimonial-name">— Timothy Kavmark</strong>
-        <div class="testimonial-company" id="testimonial-company">Live Your Truth LLC</div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="youtube">Youtube</button>
+        <button class="filter-btn" data-filter="business">Business</button>
+        <button class="filter-btn" data-filter="essay">Video Essay</button>
+        <button class="filter-btn" data-filter="highlight">Highlights</button>
+        <button class="filter-btn" data-filter="howto">How-To</button>
+        <button class="filter-btn" data-filter="vlog">Vlog</button>
+        <button class="filter-btn" data-filter="wedding">Weddings</button>
+        <button class="filter-btn" data-filter="shortform">Short Form</button>
       </div>
 
-      <button class="testimonial-arrow" id="next-testimonial" aria-label="Next testimonial">
-        &#10095;
-      </button>
-    </div>
-  </div>
-</section>
+      <div class="grid work-grid">
+        <div class="card" data-tags="highlight">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=jki7Iy1gVds"
+              data-video="https://www.youtube.com/embed/jki7Iy1gVds"
+              aria-label="Play Welcome"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/jki7Iy1gVds/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Highlights</div>
+            <h3>Welcome</h3>
+          </div>
+        </div>
 
-<footer class="footer">
-  <div class="container">
-    © 2026 Brycinema • Built to showcase editing, storytelling, and client-ready work.
-  </div>
-</footer>
+        <div class="card" data-tags="business">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=k43KfK_l2Kw"
+              data-video="https://www.youtube.com/embed/k43KfK_l2Kw"
+              aria-label="Play Sarah Wardobe Transformation"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/k43KfK_l2Kw/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Business</div>
+            <h3>Sarah Wardobe Transformation</h3>
+          </div>
+        </div>
 
-<script>
-const filterButtons = document.querySelectorAll(".filter-btn");
-const cards = document.querySelectorAll(".work-grid .card");
-const workGrid = document.querySelector(".work-grid");
-const shortFormGrid = document.querySelector(".short-form-grid");
+        <div class="card" data-tags="business">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=D7p7hpBU-JY"
+              data-video="https://www.youtube.com/embed/D7p7hpBU-JY"
+              aria-label="Play Visit Washington State"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/D7p7hpBU-JY/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Business</div>
+            <h3>Visit Washington State</h3>
+          </div>
+        </div>
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelector(".filter-btn.active")?.classList.remove("active");
-    btn.classList.add("active");
+        <div class="card" data-tags="youtube vlog">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=suQdft0Q77g"
+              data-video="https://www.youtube.com/embed/suQdft0Q77g"
+              aria-label="Play The Great Journey"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/suQdft0Q77g/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Youtube • Vlog</div>
+            <h3>The Great Journey</h3>
+          </div>
+        </div>
 
-    const filter = btn.dataset.filter;
+        <div class="card" data-tags="youtube">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=iAVTSt2JfKY"
+              data-video="https://www.youtube.com/embed/iAVTSt2JfKY"
+              aria-label="Play Optic Halo Gets SHUT DOWN"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/iAVTSt2JfKY/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Youtube</div>
+            <h3>Optic Halo Gets SHUT DOWN</h3>
+          </div>
+        </div>
 
-    workGrid.hidden = filter === "shortform";
-    shortFormGrid.hidden = filter !== "all" && filter !== "shortform";
+        <div class="card" data-tags="youtube essay">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=tlM3xSpxK5g"
+              data-video="https://www.youtube.com/embed/tlM3xSpxK5g"
+              aria-label="Play Does Optic Halo Need a Roster Change?"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/tlM3xSpxK5g/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Youtube • Video Essay</div>
+            <h3>Does Optic Halo Need a Roster Change?</h3>
+          </div>
+        </div>
 
-    cards.forEach((card) => {
-      const tags = card.dataset.tags || "";
+        <div class="card" data-tags="youtube howto">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=rWqj3MD_WWo"
+              data-video="https://www.youtube.com/embed/rWqj3MD_WWo"
+              aria-label="Play Sprint Doesn't Belong In Halo"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/rWqj3MD_WWo/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Youtube • How-to</div>
+            <h3>Sprint Doesn't Belong In Halo</h3>
+          </div>
+        </div>
 
-      if (filter === "all" || tags.includes(filter)) {
-        card.classList.remove("dimmed");
-      } else {
-        card.classList.add("dimmed");
-      }
-    });
-  });
-});
+        <div class="card" data-tags="youtube howto">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=W8X_qIwOeqA"
+              data-video="https://www.youtube.com/embed/W8X_qIwOeqA"
+              aria-label="Play Work 10x Better with Your Team"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/W8X_qIwOeqA/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Youtube • How-to</div>
+            <h3>Work 10x Better with Your Team</h3>
+          </div>
+        </div>
 
-/* NAV PAGE HIGHLIGHT */
-const currentPage = window.location.pathname.split("/").pop() || "index.html";
-const navLinks = document.querySelectorAll(".nav-links a");
+        <div class="card" data-tags="youtube essay">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=2qVC7Dvd2HU"
+              data-video="https://www.youtube.com/embed/2qVC7Dvd2HU"
+              aria-label="Play What 343 Needs To Do To Make A Comeback"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/2qVC7Dvd2HU/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Youtube • Video Essay</div>
+            <h3>What 343 Needs To Do To Make A Comeback</h3>
+          </div>
+        </div>
 
-navLinks.forEach((link) => {
-  const href = link.getAttribute("href");
+        <div class="card" data-tags="youtube highlight">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=DUAIYaQC9IY"
+              data-video="https://www.youtube.com/embed/DUAIYaQC9IY"
+              aria-label="Play Best Of Optic Halo at HCS Fort Worth"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/DUAIYaQC9IY/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Youtube • Highlights</div>
+            <h3>Best Of Optic Halo at HCS Fort Worth</h3>
+          </div>
+        </div>
 
-  if (!href) return;
+        <div class="card" data-tags="wedding">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=nzLGMy7lxcE"
+              data-video="https://www.youtube.com/embed/nzLGMy7lxcE"
+              aria-label="Play T&amp;T Wedding"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/nzLGMy7lxcE/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Weddings</div>
+            <h3>T&amp;T Wedding</h3>
+          </div>
+        </div>
 
-  if (href === "portfolio.html" && currentPage === "portfolio.html") {
-    link.classList.add("active");
-  }
+        <div class="card" data-tags="business">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=kHzNuD-0JP0"
+              data-video="https://www.youtube.com/embed/kHzNuD-0JP0"
+              aria-label="Play Amanda Wardrobe Transformation"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/kHzNuD-0JP0/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Business</div>
+            <h3>Amanda Wardrobe Transformation</h3>
+          </div>
+        </div>
 
-  if (href === "index.html" && currentPage === "index.html") {
-    link.classList.add("active");
-  }
-});
+        <div class="card" data-tags="business">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=K5TCXzlF2S8"
+              data-video="https://www.youtube.com/embed/K5TCXzlF2S8"
+              aria-label="Play Amanda Hair Transformation"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/K5TCXzlF2S8/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Business</div>
+            <h3>Amanda Hair Transformation</h3>
+          </div>
+        </div>
 
-/* TESTIMONIAL ROTATION */
-const testimonials = [
-  {
-    text: "“Bryce is a talented editor and storyteller, and someone I would gladly work with again. I highly recommend him to anyone looking for someone who can combine creativity, professionalism, and a strong sense of story.”",
-    name: "— Timothy Kavmark",
-    company: "Live Your Truth LLC"
-  },
-  {
-    text: "“Bryce did such a good job, we were so touched by the time and effort he put into immortalizing our big day.”",
-    name: "— Tawni Dunn",
-    company: "Family Friend"
-  }
-];
+        <div class="card" data-tags="business">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=xby-waoGS9M"
+              data-video="https://www.youtube.com/embed/xby-waoGS9M"
+              aria-label="Play Amanda Makeup Transformation"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/xby-waoGS9M/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Business</div>
+            <h3>Amanda Makeup Transformation</h3>
+          </div>
+        </div>
 
-let currentTestimonial = 0;
-let testimonialInterval;
+        <div class="card" data-tags="business">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=E7wBg0VAOHQ"
+              data-video="https://www.youtube.com/embed/E7wBg0VAOHQ"
+              aria-label="Play Sarah Hair Transormation"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/E7wBg0VAOHQ/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Business</div>
+            <h3>Sarah Hair Transormation</h3>
+          </div>
+        </div>
 
-const testimonialCard = document.getElementById("testimonial-card");
-const testimonialText = document.getElementById("testimonial-text");
-const testimonialName = document.getElementById("testimonial-name");
-const testimonialCompany = document.getElementById("testimonial-company");
-const prevButton = document.getElementById("prev-testimonial");
-const nextButton = document.getElementById("next-testimonial");
+        <div class="card" data-tags="business">
+          <div class="video-frame">
+            <a
+              class="poster"
+              href="https://www.youtube.com/watch?v=1iTVE-11FAA"
+              data-video="https://www.youtube.com/embed/1iTVE-11FAA"
+              aria-label="Play Sarah Makeup Transformation"
+            >
+              <img
+                loading="lazy"
+                src="https://i.ytimg.com/vi/1iTVE-11FAA/hqdefault.jpg"
+                alt="" />
+              <span class="play"></span
+            ></a>
+          </div>
+          <div class="card-body">
+            <div class="tag">Business</div>
+            <h3>Sarah Makeup Transformation</h3>
+          </div>
+        </div>
+      </div>
 
-function updateTestimonial(index) {
-  testimonialText.textContent = testimonials[index].text;
-  testimonialName.textContent = testimonials[index].name;
-  testimonialCompany.textContent = testimonials[index].company;
-}
+      <div class="grid short-form-grid">
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/DbJfgzPRdSn/embed/"
+              title="Brycinema Instagram Reel 1"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/DbJfgzPRdSn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 1 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
 
-function changeTestimonial(newIndex) {
-  testimonialCard.classList.add("fade-out");
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/DbL9oayR6K_/embed/"
+              title="Brycinema Instagram Reel 2"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/DbL9oayR6K_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 2 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
 
-  setTimeout(() => {
-    currentTestimonial = (newIndex + testimonials.length) % testimonials.length;
-    updateTestimonial(currentTestimonial);
-    testimonialCard.classList.remove("fade-out");
-  }, 600);
-}
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/DbVtLToxrLe/embed/"
+              title="Brycinema Instagram Reel 3"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/DbVtLToxrLe/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 3 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
 
-function nextTestimonial() {
-  changeTestimonial(currentTestimonial + 1);
-}
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/DbYRXpjR5y7/embed/"
+              title="Brycinema Instagram Reel 4"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/DbYRXpjR5y7/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 4 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
 
-function prevTestimonial() {
-  changeTestimonial(currentTestimonial - 1);
-}
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/Dba2xNPRm5s/embed/"
+              title="Brycinema Instagram Reel 5"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/Dba2xNPRm5s/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 5 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
 
-function startTestimonialRotation() {
-  testimonialInterval = setInterval(nextTestimonial, 10000);
-}
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/Dbqpo6-xIqk/embed/"
+              title="Brycinema Instagram Reel 6"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/Dbqpo6-xIqk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 6 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
 
-function resetTestimonialRotation() {
-  clearInterval(testimonialInterval);
-  startTestimonialRotation();
-}
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/DbOG5hdOeWV/embed/"
+              title="Brycinema Instagram Reel 7"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/DbOG5hdOeWV/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 7 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
 
-nextButton?.addEventListener("click", () => {
-  nextTestimonial();
-  resetTestimonialRotation();
-});
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/DcTmIlkxkuT/embed/"
+              title="Brycinema Instagram Reel 8"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/DcTmIlkxkuT/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 8 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
 
-prevButton?.addEventListener("click", () => {
-  prevTestimonial();
-  resetTestimonialRotation();
-});
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/DbnxmFmREIJ/embed/"
+              title="Brycinema Instagram Reel 9"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/DbnxmFmREIJ/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 9 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
 
-startTestimonialRotation();
-</script>
+        <div class="card reel-card" data-tags="shortform">
+          <div class="reel-frame">
+            <iframe
+              scrolling="no"
+              src="https://www.instagram.com/reel/DbJfPtERr5T/embed/"
+              title="Brycinema Instagram Reel 10"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+          <div class="card-body">
+            <button class="expand">
+              Short Form <span aria-hidden="true">⤢</span>
+            </button>
+            <a
+              class="reel-link"
+              href="https://www.instagram.com/reel/DbJfPtERr5T/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Reel 10 on Instagram"
+              >View on Instagram ↗</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+    <section id="testimonial">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>What Clients Say</h2>
+          </div>
+        </div>
 
-</body>
+        <div class="testimonial-wrapper">
+          <button
+            class="testimonial-arrow"
+            id="prev-testimonial"
+            aria-label="Previous testimonial"
+          >
+            &#10094;
+          </button>
+
+          <div class="card testimonial-card" id="testimonial-card">
+            <p class="testimonial-text" id="testimonial-text">
+              “Bryce is a talented editor and storyteller, and someone I would
+              gladly work with again. I highly recommend him to anyone looking
+              for someone who can combine creativity, professionalism, and a
+              strong sense of story.”
+            </p>
+            <strong class="testimonial-name" id="testimonial-name"
+              >— Timothy Kavmark</strong
+            >
+            <div class="testimonial-company" id="testimonial-company">
+              Live Your Truth LLC
+            </div>
+          </div>
+
+          <button
+            class="testimonial-arrow"
+            id="next-testimonial"
+            aria-label="Next testimonial"
+          >
+            &#10095;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        © 2026 Brycinema • Built to showcase editing, storytelling, and
+        client-ready work.
+      </div>
+    </footer>
+
+    <dialog aria-labelledby="player-title">
+      <div class="player-head">
+        <strong id="player-title"></strong
+        ><button class="close" aria-label="Close video">×</button>
+      </div>
+      <div class="screen"></div>
+      <a class="source" target="_blank" rel="noopener noreferrer"></a>
+    </dialog>
+    <script src="site.js"></script>
+  </body>
 </html>

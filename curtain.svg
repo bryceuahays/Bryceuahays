@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="silk" x2="0.9" y2="0.35">
+   <stop stop-color="#12183c"/><stop offset=".28" stop-color="#6080f4"/><stop offset=".46" stop-color="#aaa7ff"/><stop offset=".65" stop-color="#3a42a4"/><stop offset="1" stop-color="#0a112b"/>
+  </linearGradient>
+  <linearGradient id="light" x2="0.6" y2="1">
+   <stop stop-color="#86f6ee"/><stop offset=".38" stop-color="#398bb9"/><stop offset=".7" stop-color="#142b73"/><stop offset="1" stop-color="#080a18"/>
+  </linearGradient>
+  <path id="fold" d="M-70 470 C260 640 525 -220 1020 64"/>
+  <g id="ribs"><use href="#fold"/><use href="#fold" y="5"/><use href="#fold" y="10"/><use href="#fold" y="15"/><use href="#fold" y="20"/></g>
+  <g id="wave"><use href="#ribs"/><use href="#ribs" y="25"/><use href="#ribs" y="50"/><use href="#ribs" y="75"/></g>
+ </defs>
+ <rect width="960" height="540" fill="#080d20"/>
+ <path fill="url(#silk)" d="M-70 470 C260 640 525 -220 1020 64V600H-70Z"/>
+ <g stroke="#121338" stroke-opacity=".32" fill="none"><use href="#wave"/><use href="#wave" y="100"/><use href="#wave" y="200"/><use href="#wave" y="300"/><use href="#wave" y="400"/></g>
+ <path fill="url(#light)" d="M-90 130C270 86 396 790 1030 282V600H-90Z"/>
+ <path fill="#090c20" opacity=".6" d="M-40 160C230 130 546 860 990 320V560H-40Z"/>
+</svg>
