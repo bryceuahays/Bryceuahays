@@ -282,21 +282,28 @@ h1 {
 }
 
 .reel-frame {
+  --profile-height: 54px;
   background: #05070f;
-  aspect-ratio: 9 / 16;
-  overflow: clip;
   position: relative;
+  overflow: clip;
+  /* Reserve the profile row above Instagram's 4:5 media area. */
+  padding-top: calc(var(--profile-height) + 125% - 3px);
 }
 
 .reel-frame iframe {
   position: absolute;
-  /* Crop Instagram’s header and edges, keeping the footer below the frame. */
-  top: -56px;
-  left: -3px;
-  width: calc(100% + 6px);
+  inset: 0;
+  width: 100%;
   height: calc(100% + 200px);
   border: 0;
   display: block;
+  /* A centered 9:16 Reel fills about 70% of the media width. */
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% var(--profile-height), 85% var(--profile-height),
+    85% 100%, 15% 100%,
+    15% var(--profile-height), 0 var(--profile-height)
+  );
 }
 
 .reel-card .card-body {
