@@ -554,9 +554,6 @@ section,
 .page-wrap .card-body h3 {
   font-size: clamp(19px, 1.6vw, 23px);
 }
-.play-label {
-  display: none;
-}
 @media (min-width: 801px) {
   .spotlight .card:first-child {
     grid-column: 1/-1;
@@ -583,23 +580,6 @@ section,
   .spotlight .card:first-child h3 {
     font-size: clamp(40px, 4.5vw, 66px);
     letter-spacing: -0.05em;
-  }
-  .spotlight .play-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 26px;
-    font-weight: 600;
-    font-size: 15px;
-    color: var(--blue);
-  }
-  .spotlight .play-label:hover {
-    color: var(--mint);
-  }
-  .spotlight .play-label:before {
-    content: "";
-    border-block: 6px solid transparent;
-    border-left: 10px solid currentColor;
   }
 }
 .filters {

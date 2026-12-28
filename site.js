@@ -43,7 +43,6 @@ function updateGallery(key, count) {
 }
 if ($(".gallery-title")) {
   updateGallery("all", projects.length);
-  $(".play-label").onclick = () => $(".work-grid .poster").click();
 }
 
 for (const button of filters) {
