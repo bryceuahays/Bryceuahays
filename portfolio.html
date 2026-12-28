@@ -294,7 +294,9 @@ h1 {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: calc(100% + 200px);
+  /* Keep the Instagram footer inside the iframe but below the crop.
+     A scrollbar would shrink the media width and pull the footer into view. */
+  height: calc(100% + 400px);
   border: 0;
   display: block;
   /* A centered 9:16 Reel fills about 70% of the media width. */
@@ -735,7 +737,7 @@ h1 {
   <div class="grid short-form-grid">
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/DbJfgzPRdSn/embed/"
           title="Brycinema Instagram Reel 1"
           loading="lazy"
@@ -751,7 +753,7 @@ h1 {
 
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/DbL9oayR6K_/embed/"
           title="Brycinema Instagram Reel 2"
           loading="lazy"
@@ -767,7 +769,7 @@ h1 {
 
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/DbVtLToxrLe/embed/"
           title="Brycinema Instagram Reel 3"
           loading="lazy"
@@ -783,7 +785,7 @@ h1 {
 
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/DbYRXpjR5y7/embed/"
           title="Brycinema Instagram Reel 4"
           loading="lazy"
@@ -799,7 +801,7 @@ h1 {
 
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/Dba2xNPRm5s/embed/"
           title="Brycinema Instagram Reel 5"
           loading="lazy"
@@ -815,7 +817,7 @@ h1 {
 
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/Dbqpo6-xIqk/embed/"
           title="Brycinema Instagram Reel 6"
           loading="lazy"
@@ -831,7 +833,7 @@ h1 {
 
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/DbOG5hdOeWV/embed/"
           title="Brycinema Instagram Reel 7"
           loading="lazy"
@@ -847,7 +849,7 @@ h1 {
 
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/DcTmIlkxkuT/embed/"
           title="Brycinema Instagram Reel 8"
           loading="lazy"
@@ -863,7 +865,7 @@ h1 {
 
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/DbnxmFmREIJ/embed/"
           title="Brycinema Instagram Reel 9"
           loading="lazy"
@@ -879,7 +881,7 @@ h1 {
 
     <div class="card reel-card" data-tags="shortform">
       <div class="reel-frame">
-        <iframe
+        <iframe scrolling="no"
           src="https://www.instagram.com/reel/DbJfPtERr5T/embed/"
           title="Brycinema Instagram Reel 10"
           loading="lazy"
