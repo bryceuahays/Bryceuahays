@@ -35,6 +35,17 @@ $(".nav").addEventListener("focusout", (e) => {
 // Keep the selected projects together, including multi-category work.
 const filters = document.querySelectorAll(".filter-btn");
 const projects = [...document.querySelectorAll("[data-tags]")];
+function updateGallery(key, count) {
+  $(".result-count").textContent =
+    count + (count === 1 ? " project" : " projects");
+  $(".work-grid").classList.toggle("spotlight", key === "all");
+  $(".reels-heading").hidden = key !== "all";
+}
+if ($(".gallery-title")) {
+  updateGallery("all", projects.length);
+  $(".play-label").onclick = () => $(".work-grid .poster").click();
+}
+
 for (const button of filters) {
   const key = button.dataset.filter;
   const matches = projects.filter(
@@ -49,6 +60,7 @@ for (const button of filters) {
       other.classList.toggle("active", other === button);
       other.setAttribute("aria-pressed", other === button);
     }
+    if ($(".gallery-title")) updateGallery(key, matches.length);
     for (const card of projects) card.hidden = !matches.includes(card);
     for (const grid of document.querySelectorAll(".page-wrap .grid")) {
       grid.hidden = !grid.querySelector(".card:not([hidden])");
@@ -63,7 +75,17 @@ for (const button of filters) {
           { duration: 260, delay: Math.min(i, 6) * 28, fill: "backwards" },
         ),
       );
-    button.scrollIntoView({ inline: "center", block: "nearest" });
+    const rail = button.parentElement;
+    rail.scrollLeft =
+      button.offsetLeft - (rail.clientWidth - button.offsetWidth) / 2;
+    // A selection made halfway down the page should reveal the first match.
+    const gallery = $(".gallery-title");
+    if (
+      gallery &&
+      gallery.getBoundingClientRect().bottom < $(".nav").offsetHeight
+    ) {
+      gallery.scrollIntoView({ block: "start", behavior: "instant" });
+    }
   };
 }
 const dialog = $("dialog");

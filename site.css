@@ -503,14 +503,117 @@ section,
   border-top: 1px solid var(--line);
 }
 .page-wrap {
-  padding-top: 56px;
+  --nav-height: 77px;
+  padding-top: 52px;
+}
+.gallery-title,
+.reels-heading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.gallery-title h1 span {
+  color: var(--blue);
+}
+.gallery-title:before,
+.reels-heading:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.gallery-title h1 {
+  order: -1;
+}
+.result-count {
+  font:
+    600 12px Inter,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mint);
+}
+.result-count:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 10px;
+  box-shadow: 0 0 12px #83e8cf80;
+}
+.reels-heading {
+  margin-top: 80px;
+}
+.page-wrap .card {
+  position: relative;
+  min-width: 0;
+  scroll-margin-top: 88px;
+}
+.page-wrap .card-body h3 {
+  font-size: clamp(19px, 1.6vw, 23px);
+}
+.play-label {
+  display: none;
+}
+@media (min-width: 801px) {
+  .spotlight .card:first-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    align-items: center;
+    gap: 6%;
+    background:
+      radial-gradient(ellipse at bottom right, #202944, transparent 84%),
+      #10141e;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 16px 70px #39498d16;
+  }
+  .spotlight .card:first-child .poster {
+    border-radius: 17px 0 0 17px;
+  }
+  .spotlight .card:first-child .play {
+    width: 76px;
+  }
+  .spotlight .card:first-child .card-body {
+    padding: 0;
+  }
+  .spotlight .card:first-child h3 {
+    font-size: clamp(40px, 4.5vw, 66px);
+    letter-spacing: -0.05em;
+  }
+  .spotlight .play-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--blue);
+  }
+  .spotlight .play-label:hover {
+    color: var(--mint);
+  }
+  .spotlight .play-label:before {
+    content: "";
+    border-block: 6px solid transparent;
+    border-left: 10px solid currentColor;
+  }
 }
 .filters {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 3;
+  background: linear-gradient(to bottom, #0b0e18f5, #0b0e18eb);
+  backdrop-filter: blur(18px);
+  border-block: 1px solid var(--line);
   display: flex;
   gap: 8px;
   overflow: auto;
-  padding: 8px 4px 14px;
-  margin: 22px -4px 24px;
+  padding: 12px 4px;
+  margin: 30px -4px 32px;
   scrollbar-width: thin;
   scrollbar-color: var(--blue) transparent;
 }
@@ -518,7 +621,7 @@ section,
   white-space: nowrap;
   gap: 8px;
   font-size: 14px;
-  padding: 0 15px;
+  padding: 0 13px;
 }
 .filter-btn:hover {
   border-color: var(--blue);
@@ -528,9 +631,9 @@ section,
   font-weight: 500;
 }
 .short-form-grid {
-  margin-top: 48px;
+  margin-top: 28px;
 }
-.work-grid[hidden] + .short-form-grid {
+.reels-heading[hidden] + .short-form-grid {
   margin: 0;
 }
 .reel-card .card-body {
@@ -757,7 +860,8 @@ dialog::backdrop {
     justify-self: end;
   }
   .page-wrap {
-    padding-top: 34px;
+    --nav-height: 67px;
+    padding-top: 30px;
   }
   .filters {
     margin-block: 14px 16px;
