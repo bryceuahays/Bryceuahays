@@ -266,6 +266,73 @@ h1 {
   font-size: 1.05rem;
 }
 
+/* SHORT FORM */
+.short-form-grid {
+  margin-top: 1rem;
+  align-items: start;
+}
+
+.work-grid[hidden],
+.short-form-grid[hidden] {
+  display: none;
+}
+
+.reel-card {
+  min-width: 0;
+}
+
+.reel-frame {
+  background: #05070f;
+  /* Leave room for Instagram's profile and playback controls. */
+  height: 0;
+  padding-top: calc(177.7778% + 200px);
+  position: relative;
+}
+
+.reel-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.reel-card .card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.reel-card .tag {
+  margin: 0;
+}
+
+.reel-link {
+  color: var(--accent-2) !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.reel-link:hover, .reel-link:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .grid.short-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .grid.short-form-grid {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+  }
+}
+
 /* TESTIMONIALS */
 #testimonial {
   padding: 0 0 2rem;
@@ -412,9 +479,10 @@ h1 {
     <button class="filter-btn" data-filter="howto">How-To</button>
     <button class="filter-btn" data-filter="vlog">Vlog</button>
     <button class="filter-btn" data-filter="wedding">Weddings</button>
+    <button class="filter-btn" data-filter="shortform">Short Form</button>
   </div>
 
-  <div class="grid">
+  <div class="grid work-grid">
     <div class="card" data-tags="highlight">
       <div class="video-frame">
         <iframe
@@ -655,6 +723,168 @@ h1 {
       </div>
     </div>
   </div>
+
+  <div class="grid short-form-grid">
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/DbJfgzPRdSn/embed/"
+          title="Brycinema Instagram Reel 1"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/DbJfgzPRdSn/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 1 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/DbL9oayR6K_/embed/"
+          title="Brycinema Instagram Reel 2"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/DbL9oayR6K_/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 2 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/DbVtLToxrLe/embed/"
+          title="Brycinema Instagram Reel 3"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/DbVtLToxrLe/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 3 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/DbYRXpjR5y7/embed/"
+          title="Brycinema Instagram Reel 4"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/DbYRXpjR5y7/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 4 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/Dba2xNPRm5s/embed/"
+          title="Brycinema Instagram Reel 5"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/Dba2xNPRm5s/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 5 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/Dbqpo6-xIqk/embed/"
+          title="Brycinema Instagram Reel 6"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/Dbqpo6-xIqk/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 6 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/DbOG5hdOeWV/embed/"
+          title="Brycinema Instagram Reel 7"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/DbOG5hdOeWV/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 7 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/DcTmIlkxkuT/embed/"
+          title="Brycinema Instagram Reel 8"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/DcTmIlkxkuT/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 8 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/DbnxmFmREIJ/embed/"
+          title="Brycinema Instagram Reel 9"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/DbnxmFmREIJ/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 9 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+
+    <div class="card reel-card" data-tags="shortform">
+      <div class="reel-frame">
+        <iframe
+          src="https://www.instagram.com/reel/DbJfPtERr5T/embed/"
+          title="Brycinema Instagram Reel 10"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="card-body">
+        <div class="tag">Short Form</div>
+        <a class="reel-link" href="https://www.instagram.com/reel/DbJfPtERr5T/" target="_blank" rel="noopener noreferrer" aria-label="View Reel 10 on Instagram">View on Instagram ↗</a>
+      </div>
+    </div>
+  </div>
 </div>
 
 <section id="testimonial">
@@ -694,7 +924,9 @@ h1 {
 
 <script>
 const filterButtons = document.querySelectorAll(".filter-btn");
-const cards = document.querySelectorAll(".grid .card");
+const cards = document.querySelectorAll(".work-grid .card");
+const workGrid = document.querySelector(".work-grid");
+const shortFormGrid = document.querySelector(".short-form-grid");
 
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -702,6 +934,9 @@ filterButtons.forEach((btn) => {
     btn.classList.add("active");
 
     const filter = btn.dataset.filter;
+
+    workGrid.hidden = filter === "shortform";
+    shortFormGrid.hidden = filter !== "all" && filter !== "shortform";
 
     cards.forEach((card) => {
       const tags = card.dataset.tags || "";
